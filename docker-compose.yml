@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    container_name: nexora_backend
+    restart: "no"
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app # Local Code
+      - /app/node_modules # Container node_modules
+    command: npm run dev
+    networks:
+      - nexora_network
+
+  frontend:
+    build: ./frontend
+    container_name: nexora_frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env
+    volumes:
+      - ./frontend:/app # Local Code
+      - /app/node_modules # Container node_modules
+    command: npm run dev
+    depends_on:
+      - backend
+    networks:
+      - nexora_network
+
+networks:
+  nexora_network:
+    driver: bridge

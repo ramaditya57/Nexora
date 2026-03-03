@@ -1,0 +1,50 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    /* 🧩 File Structure */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* 🌐 Module + Target Environment */
+    "target": "ES2022", // modern JS features
+    "module": "Node16", // supports ES import/export
+    "moduleResolution": "Node16",
+    "lib": ["ES2022"], // standard JS libs
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true, // fixes import issues (express, mongoose)
+    "resolveJsonModule": true,
+
+    /* ⚙️ Type Definitions */
+    "typeRoots": ["./src/types", "./node_modules/@types"],
+    "types": ["node"],
+
+    /* 🧠 Strictness + Type Safety */
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    /* 💡 Decorators (future-proof for Mongoose / class-transformer) */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* 🧾 Output Helpers */
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    /* 🚫 Not needed for backend */
+    "jsx": "preserve",
+    "isolatedModules": false,
+    "verbatimModuleSyntax": false
+  },
+
+  /* 📦 Files to Include/Exclude */
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "tests"]
+}
